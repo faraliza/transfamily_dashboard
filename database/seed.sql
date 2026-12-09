@@ -1,0 +1,24 @@
+USE transfamily_bakery;
+
+INSERT INTO users (username, name, password_hash) VALUES ('fara', 'FaraLiza', '$2y$12$5mma4MxARDVweL9MsucIJ./Q8qlU58dxQju3C4Hu3HrP6V9O1KJky')
+  ON DUPLICATE KEY UPDATE name = VALUES(name), password_hash = VALUES(password_hash);
+
+SET @uid = (SELECT id FROM users WHERE username = 'fara');
+
+INSERT INTO contents (user_id, title, platform, pillar, status, scheduled_at, caption, hashtags, views, likes, comments, shares, saves, leads, revenue) VALUES
+(@uid, 'Pesan antar lewat WhatsApp', 'Instagram', 'Edukasi & Tips', 'Published', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -52 DAY), '10:00:00'), '<p>Mau kue tanpa ribet? Pesan lewat WhatsApp, kami antar sampai rumah.</p>', '#kueantar #transfamily #pesanantar', 3200, 210, 14, 30, 16, 38, 2100000),
+(@uid, 'Brownies fudgy baru keluar oven', 'Instagram', 'Produk Showcase', 'Published', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -48 DAY), '12:00:00'), '<p>Brownies fudgy hangat, coklatnya lumer di setiap gigitan.</p>', '#brownies #fudgy #kuehomemade', 4800, 330, 22, 41, 38, 20, 1500000),
+(@uid, 'Dapur Trans Family pagi hari', 'TikTok', 'Behind the Scenes', 'Published', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -44 DAY), '07:30:00'), '<p>Intip dapur kami sebelum matahari terbit.</p>', '#behindthescenes #dapurkue #transfamily', 9800, 640, 41, 55, 20, 9, 400000),
+(@uid, '3 tips menyimpan roti', 'Instagram', 'Edukasi & Tips', 'Published', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -36 DAY), '16:00:00'), '<p>3 tips agar roti tetap empuk:</p><ol><li>Simpan di wadah tertutup</li><li>Jauhkan dari sinar matahari</li><li>Jangan masukkan kulkas</li></ol>', '#tipsroti #bakingtips #transfamily', 2900, 190, 9, 22, 19, 6, 300000),
+(@uid, 'Testimoni pesan antar', 'Facebook', 'Testimoni Pelanggan', 'Published', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -33 DAY), '19:00:00'), '<p>Terima kasih atas kepercayaannya, Kak.</p>', '#testimoni #pelangganpuas', 2700, 180, 12, 15, 23, 24, 1422000),
+(@uid, 'Promo kue ulang tahun custom', 'Instagram', 'Promo & Penawaran', 'Published', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -29 DAY), '11:00:00'), '<p><b>Promo kue ulang tahun custom!</b></p><p>Pesan minimal H-3, bisa request tulisan dan dekorasi.</p>', '#kueulangtahun #kuecustom #promokue', 4000, 270, 18, 24, 21, 46, 3009000),
+(@uid, 'Proses dekorasi kue custom', 'TikTok', 'Behind the Scenes', 'Published', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -25 DAY), '18:00:00'), '<p>Satu kue, satu cerita. Lihat prosesnya dari awal.</p>', '#dekorasikue #kuecustom #prosesbikinkue', 8700, 520, 33, 38, 19, 31, 2400000),
+(@uid, 'Cupcake mini untuk arisan', 'Instagram', 'Produk Showcase', 'Published', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -21 DAY), '09:00:00'), '<p>Cupcake mini cantik untuk arisan dan acara kantor.</p>', '#cupcake #arisan #kuemini', 6000, 400, 19, 30, 31, 25, 1070000),
+(@uid, 'Kue ulang tahun siap antar', 'TikTok', 'Promo & Penawaran', 'Published', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -3 DAY), '20:00:00'), '<p>Kue ulang tahun siap antar hari ini juga!</p><p>Pesan lewat WhatsApp, kami kirim sampai rumah.</p>', '#kueulangtahun #kuesiapantar #transfamily', 14900, 980, 72, 95, 53, 171, 5850000),
+(@uid, 'Parcel Natal 2026: isi dan harga', 'Instagram', 'Promo & Penawaran', 'Siap Tayang', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 0 DAY), '19:00:00'), '<p><b>Parcel Natal 2026 sudah bisa dipesan!</b></p><ul><li>Isi: kue kering, brownies, dan cookies</li><li>Bisa custom kartu ucapan</li></ul><p>Pesan lewat WhatsApp ya.</p>', '#parcelnatal #hampersnatal #transfamily', 0, 0, 0, 0, 0, 0, 0),
+(@uid, 'Kue kering Natal buatan sendiri', 'TikTok', 'Produk Showcase', 'Produksi', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 1 DAY), '10:00:00'), '<p>Kue kering Natal buatan sendiri, renyah dan wangi mentega.</p>', '#kuekering #natal2026', 0, 0, 0, 0, 0, 0, 0),
+(@uid, 'Tips dekorasi kue ulang tahun', 'Instagram', 'Edukasi & Tips', 'Brief', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 2 DAY), '12:00:00'), '<p>Cara mudah menghias kue ulang tahun di rumah.</p>', '#tipskue #dekorasikue', 0, 0, 0, 0, 0, 0, 0),
+(@uid, 'Testimoni pelanggan Natal', 'Facebook', 'Testimoni Pelanggan', 'Ide', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 3 DAY), '09:00:00'), '', '#testimoni #natal', 0, 0, 0, 0, 0, 0, 0),
+(@uid, 'Hitung mundur pre-order Natal', 'Instagram', 'Promo & Penawaran', 'Brief', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 4 DAY), '18:00:00'), '<p>Tinggal beberapa hari lagi! Amankan slot pre-order kamu.</p>', '#preordernatal #transfamily', 0, 0, 0, 0, 0, 0, 0),
+(@uid, 'Behind the scenes dapur Natal', 'TikTok', 'Behind the Scenes', 'Review', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 5 DAY), '15:00:00'), '<p>Dapur kami lagi sibuk-sibuknya menjelang Natal.</p>', '#behindthescenes #dapurnatal', 0, 0, 0, 0, 0, 0, 0),
+(@uid, 'Ucapan Natal Trans Family', 'Facebook', 'Momen & Hari Besar', 'Ide', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 6 DAY), '08:00:00'), '', '#selamatnatal #transfamily', 0, 0, 0, 0, 0, 0, 0);
